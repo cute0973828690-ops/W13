@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常見過敏原與替代食材查詢 - 修比寵物烘焙坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e8a5b2;
+      --primary-dark: #c97a8a;
+      --secondary: #a8d5ba;
+      --bg: #fdf8f0;
+      --card-bg: #fffdf9;
+      --text-main: #4a3f3a;
+      --text-muted: #7d706a;
+      --border: #f2e6d8;
+      --shadow: 0 8px 24px rgba(74, 63, 58, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fdf3e7 0%, #fbe9ec 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #edd3d8;
+      margin-bottom: 36px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffdf9;
+      border: 1px solid #eed6db;
+      color: var(--primary-dark);
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover { background: #fbe9ec; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .tool-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e6d6c5;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .result-box {
+      margin-top: 24px;
+      padding: 22px;
+      background: #fdf8f2;
+      border: 2px dashed #cce5d6;
+      border-radius: 16px;
+    }
+
+    .result-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #5b8c6e;
+      margin-bottom: 8px;
+    }
+
+    .result-desc {
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回到修比寵物烘焙坊首頁</a>
+      <h1>🔍 常見過敏原與替代食材查詢</h1>
+      <p class="subtitle">選一下毛孩會過敏的食材，看看可以換成哪種安全又好吃的替代口味</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tool-card">
+      <label for="allergenSelect">毛孩對哪一種食材比較敏感？</label>
+      <select id="allergenSelect" onchange="showAlternative()">
+        <option value="chicken">🐔 雞肉</option>
+        <option value="beef">🐮 牛肉</option>
+        <option value="dairy">🥛 乳製品（羊奶 / 起司 / 優格）</option>
+        <option value="grain">🌾 穀類（燕麥 / 小麥麵粉）</option>
+        <option value="egg">🥚 雞蛋</option>
+      </select>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-title" id="resultTitle"></div>
+        <p class="result-desc" id="resultDesc"></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const alternatives = {
+      chicken: {
+        title: '建議替代食材：🦆 鴨肉、🐟 鮭魚、🐷 瘦豬肉',
+        desc: '雞肉雖然常見，但部分毛孩容易抓癢。我們可以幫你換成低敏的「嫩煎鴨肉」或富含 Omega-3 的「新鮮鮭魚」，一樣香噴噴超開胃！'
+      },
+      beef: {
+        title: '建議替代食材：🐔 雞胸肉、🦆 鴨肉、🐟 鱈魚',
+        desc: '對牛肉過敏的毛孩，推薦改用清爽好消化的「雞胸肉」或「白身魚肉」，搭配地瓜或南瓜泥，口感一樣綿密濃郁。'
+      },
+      dairy: {
+        title: '建議替代食材：🥔 馬鈴薯泥、🍠 地瓜泥、🥥 無糖椰奶',
+        desc: '蛋糕表面的奶霜不一定要用羊奶優格！我們可以用綿密的「馬鈴薯泥」或「地瓜泥」調出天然粉嫩的馬卡龍色，完全不含乳糖。'
+      },
+      grain: {
+        title: '建議替代食材：🍠 地瓜粉、🥔 馬鈴薯澱粉、🎃 南瓜泥',
+        desc: '無穀配方也能做出香酥餅乾和鬆軟蛋糕！我們會改用天然根莖類澱粉製作，好消化不脹氣，腸胃敏感的毛孩也能安心吃。'
+      },
+      egg: {
+        title: '建議替代食材：🍌 熟香蕉泥、🍎 蘋果泥、🎃 南瓜泥',
+        desc: '烘焙時雞蛋主要用來幫助定型與增加蓬鬆感，改用天然「香蕉泥」或「南瓜泥」就能完美替代，還多了一股淡淡果香喔！'
+      }
+    };
+
+    function showAlternative() {
+      const key = document.getElementById('allergenSelect').value;
+      const data = alternatives[key];
+      document.getElementById('resultTitle').textContent = data.title;
+      document.getElementById('resultDesc').textContent = data.desc;
+    }
+
+    showAlternative();
+  </script>
+</body>
+</html>

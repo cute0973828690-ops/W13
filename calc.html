@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生日蛋糕尺寸建議機 - 修比寵物烘焙坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e8a5b2;
+      --primary-dark: #c97a8a;
+      --secondary: #a8d5ba;
+      --macaron-yellow: #f7e3af;
+      --bg: #fdf8f0;
+      --card-bg: #fffdf9;
+      --text-main: #4a3f3a;
+      --text-muted: #7d706a;
+      --border: #f2e6d8;
+      --shadow: 0 8px 24px rgba(74, 63, 58, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fdf3e7 0%, #fbe9ec 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #edd3d8;
+      margin-bottom: 36px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffdf9;
+      border: 1px solid #eed6db;
+      color: var(--primary-dark);
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover { background: #fbe9ec; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .tool-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e6d6c5;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .result-box {
+      margin-top: 24px;
+      padding: 20px;
+      background: #fdf8f2;
+      border: 2px dashed #ecc7cf;
+      border-radius: 16px;
+      display: none;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .result-desc {
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回到修比寵物烘焙坊首頁</a>
+      <h1>🎂 生日蛋糕尺寸建議機</h1>
+      <p class="subtitle">輸入參加派對的毛孩數量與體型，幫你算出最適合的蛋糕尺寸</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tool-card">
+      <div class="form-group">
+        <label for="petCount">參加派對的毛孩有幾隻？</label>
+        <input type="number" id="petCount" min="1" max="30" value="1" placeholder="請輸入數字，例如 1">
+      </div>
+
+      <div class="form-group">
+        <label for="petSize">主要體型大概是？</label>
+        <select id="petSize">
+          <option value="small">小型犬 / 貓咪（5 公斤以下）</option>
+          <option value="medium">中型犬（5～15 公斤）</option>
+          <option value="large">大型犬（15 公斤以上）</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" onclick="calculateCake()">幫我算建議尺寸</button>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-title" id="resultTitle"></div>
+        <p class="result-desc" id="resultDesc"></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function calculateCake() {
+      const count = parseInt(document.getElementById('petCount').value, 10);
+      const size = document.getElementById('petSize').value;
+      const resultBox = document.getElementById('resultBox');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultDesc = document.getElementById('resultDesc');
+
+      if (!count || count < 1) {
+        resultTitle.textContent = '請輸入大於 0 的毛孩數量喔！';
+        resultDesc.textContent = '';
+        resultBox.classList.add('show');
+        return;
+      }
+
+      const weightFactor = size === 'small' ? 1 : size === 'medium' ? 1.5 : 2.2;
+      const score = count * weightFactor;
+
+      let inch = '3 吋迷你蛋糕';
+      let note = '剛剛好讓毛孩一次吃光光，新鮮不浪費！';
+
+      if (score > 2 && score <= 4.5) {
+        inch = '4 吋溫馨蛋糕';
+        note = '適合 2～4 隻小型毛孩一起分享，或大型犬獨享慶生。';
+      } else if (score > 4.5 && score <= 8) {
+        inch = '6 吋派對蛋糕';
+        note = '最熱銷的派對尺寸！毛孩們可以分著吃，拍照也超上相。';
+      } else if (score > 8) {
+        inch = '8 吋豪華雙層蛋糕';
+        note = '毛孩大家庭或狗狗聚會首選，大家都能吃得飽飽的！';
+      }
+
+      resultTitle.textContent = `推薦尺寸：${inch}`;
+      resultDesc.textContent = `${note}（貼心提醒：寵物蛋糕無防腐劑，沒吃完記得冷藏並在 3 天內享用完畢喔！）`;
+      resultBox.classList.add('show');
+    }
+  </script>
+</body>
+</html>

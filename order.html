@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客製化點心訂購單產生器 - 修比寵物烘焙坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e8a5b2;
+      --primary-dark: #c97a8a;
+      --secondary: #a8d5ba;
+      --bg: #fdf8f0;
+      --card-bg: #fffdf9;
+      --text-main: #4a3f3a;
+      --text-muted: #7d706a;
+      --border: #f2e6d8;
+      --shadow: 0 8px 24px rgba(74, 63, 58, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fdf3e7 0%, #fbe9ec 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #edd3d8;
+      margin-bottom: 36px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffdf9;
+      border: 1px solid #eed6db;
+      color: var(--primary-dark);
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover { background: #fbe9ec; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .tool-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    input[type="text"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e6d6c5;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    textarea { resize: vertical; min-height: 70px; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .output-box {
+      margin-top: 24px;
+      padding: 20px;
+      background: #fdf8f2;
+      border: 2px dashed #ecc7cf;
+      border-radius: 16px;
+      display: none;
+    }
+
+    .output-box.show { display: block; }
+
+    .output-text {
+      white-space: pre-wrap;
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      background: #fff;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .btn-copy {
+      padding: 10px 20px;
+      background: var(--secondary);
+      color: #365944;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回到修比寵物烘焙坊首頁</a>
+      <h1>📝 客製化點心訂購單產生器</h1>
+      <p class="subtitle">填好資料後按「產生訂購單」，就能一鍵複製傳到 LINE（@xiubi_bakery）給我們囉！</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tool-card">
+      <div class="form-group">
+        <label for="petName">毛孩名字與品種</label>
+        <input type="text" id="petName" placeholder="例如：修比（貴賓犬）">
+      </div>
+
+      <div class="form-group">
+        <label for="product">想訂購的甜點品項</label>
+        <select id="product">
+          <option value="寵物生日蛋糕">🎂 寵物生日蛋糕</option>
+          <option value="手工寵物餅乾">🍪 手工寵物餅乾</option>
+          <option value="低溫烘焙肉乾 / 凍乾">🥩 低溫烘焙肉乾 / 凍乾</option>
+          <option value="寵物杯子蛋糕 / 瑪芬">🧁 寵物杯子蛋糕 / 瑪芬</option>
+          <option value="節慶限定禮盒">🎁 節慶限定禮盒</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="allergy">過敏原或不能吃的食材（沒有可填「無」）</label>
+        <input type="text" id="allergy" placeholder="例如：不吃雞肉、乳製品過敏">
+      </div>
+
+      <div class="form-group">
+        <label for="pickupDate">預計取貨／宅配日期</label>
+        <input type="date" id="pickupDate">
+      </div>
+
+      <div class="form-group">
+        <label for="note">其他客製化需求（口味、寫字等）</label>
+        <textarea id="note" placeholder="例如：想要 4 吋牛肉南瓜口味，上面寫 Happy Birthday"></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="generateOrder()">產生訂購單文字</button>
+
+      <div class="output-box" id="outputBox">
+        <div class="output-text" id="outputText"></div>
+        <button class="btn-copy" onclick="copyOrder()">📋 一鍵複製訂購單</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function generateOrder() {
+      const petName = document.getElementById('petName').value.trim() || '未填寫';
+      const product = document.getElementById('product').value;
+      const allergy = document.getElementById('allergy').value.trim() || '無';
+      const pickupDate = document.getElementById('pickupDate').value || '再與店家討論';
+      const note = document.getElementById('note').value.trim() || '無';
+
+      const text = `【修比寵物烘焙坊｜客製化訂購單】\n🐾 毛孩資料：${petName}\n🧁 訂購品項：${product}\n⚠️ 過敏原：${allergy}\n📅 預計日期：${pickupDate}\n✨ 客製化備註：${note}\n\n請問這樣可以訂購嗎？謝謝！`;
+
+      document.getElementById('outputText').textContent = text;
+      document.getElementById('outputBox').classList.add('show');
+    }
+
+    function copyOrder() {
+      const text = document.getElementById('outputText').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('訂購單已複製！請直接貼到 LINE (@xiubi_bakery) 傳給我們喔～');
+      });
+    }
+  </script>
+</body>
+</html>

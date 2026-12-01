@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>壽星蛋糕寫字／許願卡產生器 - 修比寵物烘焙坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e8a5b2;
+      --primary-dark: #c97a8a;
+      --secondary: #a8d5ba;
+      --bg: #fdf8f0;
+      --card-bg: #fffdf9;
+      --text-main: #4a3f3a;
+      --text-muted: #7d706a;
+      --border: #f2e6d8;
+      --shadow: 0 8px 24px rgba(74, 63, 58, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fdf3e7 0%, #fbe9ec 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #edd3d8;
+      margin-bottom: 36px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffdf9;
+      border: 1px solid #eed6db;
+      color: var(--primary-dark);
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover { background: #fbe9ec; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .tool-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e6d6c5;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .output-box {
+      margin-top: 24px;
+      padding: 20px;
+      background: #fdf8f2;
+      border: 2px dashed #ecc7cf;
+      border-radius: 16px;
+      display: none;
+    }
+
+    .output-box.show { display: block; }
+
+    .output-text {
+      white-space: pre-wrap;
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      background: #fff;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .btn-copy {
+      padding: 10px 20px;
+      background: var(--secondary);
+      color: #365944;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回到修比寵物烘焙坊首頁</a>
+      <h1>💌 壽星蛋糕寫字／許願卡產生器</h1>
+      <p class="subtitle">填一填毛孩資料，幫你產生可愛的蛋糕寫字與生日祝福文字，一鍵複製！</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tool-card">
+      <div class="form-group">
+        <label for="petName">壽星毛孩的名字</label>
+        <input type="text" id="petName" placeholder="例如：修比">
+      </div>
+
+      <div class="form-group">
+        <label for="petAge">今年幾歲生日？</label>
+        <input type="number" id="petAge" min="1" max="30" placeholder="例如：3">
+      </div>
+
+      <div class="form-group">
+        <label for="wishText">想對毛孩說的一句話</label>
+        <textarea id="wishText" placeholder="例如：要一直健健康康、每天開心吃肉肉喔！"></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="generateCard()">產生祝福小卡文字</button>
+
+      <div class="output-box" id="outputBox">
+        <div class="output-text" id="outputText"></div>
+        <button class="btn-copy" onclick="copyText()">📋 一鍵複製文字</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function generateCard() {
+      const name = document.getElementById('petName').value.trim() || '毛孩寶貝';
+      const age = document.getElementById('petAge').value.trim();
+      const wish = document.getElementById('wishText').value.trim() || '要一直健健康康、開開心心喔！';
+
+      const ageLine = age ? `🎂 ${name} ${age} 歲生日快樂！` : `🎂 ${name} 生日快樂！`;
+      const text = `${ageLine}\n\n🐾 蛋糕寫字：Happy Birthday ${name}\n💌 給寶貝的話：${wish}\n\n✨ 修比寵物烘焙坊 祝福你永遠幸福可愛！`;
+
+      document.getElementById('outputText').textContent = text;
+      document.getElementById('outputBox').classList.add('show');
+    }
+
+    function copyText() {
+      const text = document.getElementById('outputText').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('已經複製好囉！可以直接貼到 LINE 或 IG 分享～');
+      });
+    }
+  </script>
+</body>
+</html>
