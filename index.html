@@ -38,6 +38,63 @@
       padding-bottom: 60px;
     }
 
+    /* 頂部導覽列 */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .top-nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-nav-brand {
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .top-nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .top-nav-links a:hover {
+      background-color: #fbe9ec;
+      color: var(--primary-dark);
+      border-color: #eed6db;
+    }
+
+    .top-nav-links a.active {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
     .container {
       width: 100%;
       max-width: 1000px;
@@ -427,9 +484,42 @@
         padding: 24px 18px;
       }
     }
+    .card-buy-btn {
+      display: inline-block;
+      margin-top: 12px;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background-color: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .card-buy-btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body>
+
+  <nav class="top-nav" aria-label="網站導覽">
+    <div class="top-nav-inner">
+      <a href="index.html" class="top-nav-brand">🐾 修比寵物烘焙坊</a>
+      <div class="top-nav-links">
+        <a href="index.html" class="active">🏠 首頁</a>
+        <a href="order.html">📝 客製訂購</a>
+        <a href="calc.html">⚖️ 熱量計算</a>
+        <a href="lookup.html">🔍 訂單查詢</a>
+        <a href="card.html">💌 專屬小卡</a>
+        <a href="member.html">👤 會員專區</a>
+      </div>
+    </div>
+  </nav>
 
   <!-- 1. 最上面：店名、介紹、營業時間、聯絡方式 -->
   <header>
@@ -491,6 +581,7 @@
             <div class="card-flavors">
               <strong>推薦口味：</strong>雞肉地瓜、牛肉南瓜、鮭魚馬鈴薯（可免費寫上毛孩名字）
             </div>
+            <a href="order.html?product=寵物生日蛋糕" class="card-buy-btn">🛒 我要買這個</a>
           </div>
         </article>
 
@@ -506,6 +597,7 @@
             <div class="card-flavors">
               <strong>推薦口味：</strong>燕麥花生、鮭魚起司、紫薯雞肉小花餅乾
             </div>
+            <a href="order.html?product=手工寵物餅乾" class="card-buy-btn">🛒 我要買這個</a>
           </div>
         </article>
 
@@ -521,6 +613,7 @@
             <div class="card-flavors">
               <strong>推薦品項：</strong>純雞胸肉乾、嫩煎鴨肉條、冷凍乾燥鮭魚塊
             </div>
+            <a href="order.html?product=低溫烘焙肉乾 / 凍乾" class="card-buy-btn">🛒 我要買這個</a>
           </div>
         </article>
 
@@ -536,6 +629,7 @@
             <div class="card-flavors">
               <strong>推薦口味：</strong>蘋果肉桂瑪芬、草莓優格杯子蛋糕、鮮蝦南瓜塔
             </div>
+            <a href="order.html?product=寵物杯子蛋糕 / 瑪芬" class="card-buy-btn">🛒 我要買這個</a>
           </div>
         </article>
 
@@ -551,6 +645,7 @@
             <div class="card-flavors">
               <strong>限定主題：</strong>過年肉乾年菜禮盒、萬聖節南瓜點心、聖誕節薑餅屋組
             </div>
+            <a href="order.html?product=節慶限定禮盒" class="card-buy-btn">🛒 我要買這個</a>
           </div>
         </article>
       </div>

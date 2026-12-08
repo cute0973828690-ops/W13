@@ -119,9 +119,72 @@
       color: var(--text-main);
       font-size: 0.98rem;
     }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #f2e6d8;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+    }
+    .top-nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-nav-brand {
+      font-weight: 700;
+      color: #c97a8a;
+      text-decoration: none;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+    .top-nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .top-nav-links a {
+      text-decoration: none;
+      color: #4a3f3a;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .top-nav-links a:hover {
+      background-color: #fbe9ec;
+      color: #c97a8a;
+      border-color: #eed6db;
+    }
+    .top-nav-links a.active {
+      background-color: #e8a5b2;
+      color: #fff;
+    }
   </style>
 </head>
 <body>
+  <nav class="top-nav" aria-label="網站導覽">
+    <div class="top-nav-inner">
+      <a href="index.html" class="top-nav-brand">🐾 修比寵物烘焙坊</a>
+      <div class="top-nav-links">
+        <a href="index.html">🏠 首頁</a>
+        <a href="order.html">📝 客製訂購</a>
+        <a href="calc.html">⚖️ 熱量計算</a>
+        <a href="lookup.html" class="active">🔍 訂單查詢</a>
+        <a href="card.html">💌 專屬小卡</a>
+        <a href="member.html">👤 會員專區</a>
+      </div>
+    </div>
+  </nav>
   <header>
     <div class="container">
       <a href="index.html" class="back-btn">← 回到修比寵物烘焙坊首頁</a>
